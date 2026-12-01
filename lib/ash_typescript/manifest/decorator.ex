@@ -98,7 +98,10 @@ defmodule AshTypescript.Manifest.Decorator do
         argument_name_mappings: argument_mappings,
         reverse_argument_name_mappings: reverse_argument_mappings(argument_mappings),
         formatted_field_names: formatted,
-        type_name: AshTypescript.Codegen.Helpers.build_resource_type_name(module),
+        # Not build_resource_type_name/1: it asks the manifest module, which is
+        # still compiling here, so every lookup fails after a full GC of this
+        # large process before falling back to the same derivation.
+        type_name: AshTypescript.Codegen.Helpers.derive_resource_type_name(module),
         authorize_bulk_strategy: authorize_bulk_strategy(module)
       }
     end

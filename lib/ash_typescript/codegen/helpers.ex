@@ -23,7 +23,10 @@ defmodule AshTypescript.Codegen.Helpers do
     end
   end
 
-  defp derive_resource_type_name(resource_module) do
+  @doc false
+  # The type name from the resource itself, without asking the manifest. The
+  # manifest stores this value, so building it must not look the manifest up.
+  def derive_resource_type_name(resource_module) do
     case AshTypescript.Resource.Info.typescript_type_name(resource_module) do
       {:ok, name} ->
         name
